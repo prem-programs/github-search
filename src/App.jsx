@@ -29,22 +29,6 @@ function App() {
         </a>
 
         <nav className="flex items-center gap-6 text-[13px] font-medium text-zinc-400">
-          <button
-            type="button"
-            onClick={() => {}}
-            className="cursor-pointer transition-colors hover:text-zinc-100"
-            title="Compare developers (coming soon)"
-          >
-            Compare
-          </button>
-          <button
-            type="button"
-            onClick={() => {}}
-            className="cursor-pointer transition-colors hover:text-zinc-100"
-            title="Developer leaderboard (coming soon)"
-          >
-            Leaderboard
-          </button>
           <a
             href="http://127.0.0.1:8000/docs"
             target="_blank"
@@ -53,6 +37,16 @@ function App() {
           >
             API
           </a>
+          
+          <button
+            type="button"
+            onClick={() => {}}
+            className="cursor-pointer transition-colors hover:text-zinc-100"
+            title="About Profilens"
+          >
+            About
+          </button>
+          
         </nav>
       </header>
 

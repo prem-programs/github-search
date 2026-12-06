@@ -147,9 +147,11 @@ function Search({ focused, onFocusChange }) {
       </div>
 
       {/* Report Preview Container */}
-      <div className="mt-8 w-full max-w-[760px]">
-        <Dropdown user={user} loading={loading} />
-      </div>
+      {(user || loading) && (
+        <div className="mt-6 w-full max-w-[760px]">
+          <Dropdown user={user} loading={loading} />
+        </div>
+      )}
     </div>
   );
 }

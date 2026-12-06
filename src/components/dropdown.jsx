@@ -69,13 +69,7 @@ function Dropdown({ user, loading }) {
   }
 
   if (!user) {
-    return (
-      <div className="w-full min-h-[116px] rounded-2xl border border-white/[0.07] bg-[#0d0f16]/90 px-6 py-8 flex items-center justify-center text-center">
-        <p className="text-[13px] text-zinc-500">
-          Type a username and press Analyze to see their impact report.
-        </p>
-      </div>
-    );
+    return null;
   }
 
   return (

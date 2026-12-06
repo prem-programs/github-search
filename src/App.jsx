@@ -5,7 +5,7 @@ function App() {
   const [focused, setFocused] = useState(false);
 
   return (
-    <div className="relative min-h-screen w-full bg-[#090a0f] text-zinc-100 overflow-x-hidden selection:bg-[#818cf8]/30 selection:text-white">
+    <div className="relative flex min-h-screen w-full flex-col bg-[#090a0f] text-zinc-100 overflow-x-hidden selection:bg-[#818cf8]/30 selection:text-white">
       {/* Subtle top radial ambient glow */}
       <div
         aria-hidden="true"
@@ -57,7 +57,7 @@ function App() {
       </header>
 
       {/* Main Hero & Search */}
-      <main className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center px-6 pt-12 pb-20 sm:pt-16">
+      <main className="relative z-10 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-6 py-8">
         <h1 className="max-w-xl text-center text-4xl font-bold tracking-[-0.03em] text-white sm:text-[48px] sm:leading-[1.08]">
           Measure a developer’s real impact.
         </h1>

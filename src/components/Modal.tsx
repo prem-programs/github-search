@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useMemo } from "react";
-import { createPortal } from "react-dom";
-import { motion, AnimatePresence } from "motion/react";
+import { motion } from "motion/react";
 import {
   X,
   MapPin,
@@ -298,31 +297,31 @@ export const Modal: React.FC<ModalProps> = ({ onClose, user }) => {
     setTimeout(() => setCopied(false), 2500);
   };
 
-  return createPortal(
-    <AnimatePresence>
+  return (
+    <div
+      className="fixed inset-0 z-[99999] flex items-center justify-center p-3 sm:p-5 bg-black/75 backdrop-blur-md overflow-y-auto"
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
       <motion.div
-        className="fixed inset-0 z-[99999] flex items-center justify-center p-3 sm:p-5 bg-slate-900/50 backdrop-blur-sm overflow-y-auto"
-        variants={MODAL_BACKDROP_VARIANTS}
-        initial="initial"
-        animate="animate"
-        exit="exit"
-        onClick={onClose}
+        className="relative w-full max-w-4xl bg-[#0d0f16] text-zinc-100 rounded-2xl shadow-[0_24px_80px_rgba(0,0,0,0.75)] overflow-hidden my-auto max-h-[90vh] flex flex-col border border-white/[0.08] font-sans"
+        initial={{ opacity: 0, scale: 0.96, y: 12 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={SPRING_TRANSITION}
+        onMouseDown={(e) => e.stopPropagation()}
       >
-        <motion.div
-          className="relative w-full max-w-4xl bg-white text-slate-900 rounded-2xl shadow-2xl overflow-hidden my-auto max-h-[90vh] flex flex-col border border-slate-200 font-sans"
-          variants={MODAL_PANEL_VARIANTS}
-          onClick={(e) => e.stopPropagation()}
-        >
           {/* Modal Header Bar */}
-          <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50/90 backdrop-blur-md sticky top-0 z-20">
+          <div className="flex items-center justify-between px-6 py-4 border-b border-white/[0.07] bg-[#0d0f16]/95 backdrop-blur-md sticky top-0 z-20">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg  bg-blue-300 flex items-center justify-center text-white shadow-sm">
-                <Code2 className="w-4 h-4" />
-              </div>
+              <img
+                src="/favicon.svg"
+                alt="Profilens"
+                className="w-8 h-8 rounded-lg shadow-[0_0_20px_rgba(139,149,255,0.3)]"
+              />
               <div>
-                <h1 className="font-semibold text-base text-blue-600 tracking-tight flex items-center gap-2">
-                  GitHub Developer Dashboard
-
+                <h1 className="font-semibold text-[15px] text-zinc-100 tracking-tight flex items-center gap-2">
+                  Profilens Impact Report
                 </h1>
               </div>
             </div>
@@ -332,20 +331,20 @@ export const Modal: React.FC<ModalProps> = ({ onClose, user }) => {
                 type="button"
                 onClick={() => fetchData()}
                 disabled={loading}
-                className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100/80 active:bg-slate-200 text-slate-700 text-xs font-semibold shadow-2xs hover:shadow-xs transition-all disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+                className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-white/[0.08] bg-[#141722] hover:bg-[#1a1e2c] text-zinc-200 text-xs font-medium transition-all disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
                 title="Fetch latest GitHub data and metrics"
               >
-                <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin text-blue-600" : "text-slate-600"}`} />
+                <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin text-[#8b95ff]" : "text-zinc-400"}`} />
                 <span>{loading ? "Syncing..." : "Sync Data"}</span>
               </button>
 
               <button
                 type="button"
                 onClick={onClose}
-                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-slate-200/80 text-slate-500 hover:text-slate-800 transition-all cursor-pointer"
+                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-white/[0.06] text-zinc-400 hover:text-zinc-100 transition-all cursor-pointer"
                 title="Close (Esc)"
               >
-                <kbd className="hidden sm:inline-block text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 border border-slate-300 text-slate-500">
+                <kbd className="hidden sm:inline-block text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/[0.04] border border-white/[0.08] text-zinc-400">
                   ESC
                 </kbd>
                 <X className="w-5 h-5" />
@@ -354,23 +353,23 @@ export const Modal: React.FC<ModalProps> = ({ onClose, user }) => {
           </div>
 
           {/* Scrollable Dashboard Body */}
-          <div className="overflow-y-auto p-5 sm:p-6 space-y-5 custom-modal-scrollbar text-slate-800 bg-slate-50/50">
+          <div className="overflow-y-auto p-5 sm:p-6 space-y-5 custom-modal-scrollbar text-zinc-200 bg-[#090a0f]">
             {/* 1. Profile Header Top Card */}
-            <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-5 p-4 sm:p-5 bg-white border border-slate-200 rounded-xl shadow-xs">
+            <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-5 p-4 sm:p-5 bg-[#11131b] border border-white/[0.08] rounded-xl">
               <div className="relative shrink-0">
                 {avatarUrl ? (
                   <img
                     src={avatarUrl}
                     alt={displayName}
-                    className="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover border-2 border-slate-200 shadow-sm ring-4 ring-blue-500/10"
+                    className="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover border border-white/15 ring-4 ring-[#8b95ff]/10"
                     onError={(e: any) => {
                       e.target.style.display = "none";
-                      e.target.nextSibling.style.display = "flex";
+                      if (e.target.nextSibling) e.target.nextSibling.style.display = "flex";
                     }}
                   />
                 ) : null}
                 <div
-                  className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-blue-100 border-2 border-blue-200 flex items-center justify-center font-bold text-lg sm:text-xl text-blue-600 shrink-0"
+                  className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#8b95ff]/15 border border-[#8b95ff]/30 flex items-center justify-center font-bold text-lg sm:text-xl text-[#8b95ff] shrink-0"
                   style={{ display: avatarUrl ? "none" : "flex" }}
                 >
                   {username.substring(0, 2).toUpperCase()}
@@ -378,28 +377,28 @@ export const Modal: React.FC<ModalProps> = ({ onClose, user }) => {
               </div>
 
               <div className="flex-1 min-w-0 text-center sm:text-left">
-                <div className="font-bold text-lg sm:text-xl text-slate-900 tracking-tight">
+                <div className="font-bold text-lg sm:text-xl text-white tracking-tight">
                   {displayName}
                   {displayName !== username && (
-                    <span className="text-xs font-normal text-slate-500 ml-2">@{username}</span>
+                    <span className="text-xs font-mono font-normal text-zinc-400 ml-2">@{username}</span>
                   )}
                 </div>
-                <div className="flex flex-wrap justify-center sm:justify-start gap-3 mt-1.5 text-xs text-slate-600">
+                <div className="flex flex-wrap justify-center sm:justify-start gap-3 mt-1.5 text-xs text-zinc-400">
                   <span className="flex items-center gap-1">
-                    <MapPin className="w-3.5 h-3.5 text-slate-400" /> {location}
+                    <MapPin className="w-3.5 h-3.5 text-zinc-500" /> {location}
                   </span>
 
-                  <span className="flex items-center gap-1 text-emerald-600 font-medium">
-                    <Briefcase className="w-3.5 h-3.5 text-emerald-600" /> {hireableStatus}
+                  <span className="flex items-center gap-1 text-emerald-400 font-medium">
+                    <Briefcase className="w-3.5 h-3.5 text-emerald-400" /> {hireableStatus}
                   </span>
                 </div>
               </div>
 
-              <div className="text-center px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl shrink-0">
-                <div className="text-2xl font-bold text-blue-600 font-mono tracking-tight">
+              <div className="text-center px-4 py-2 bg-[#0d0f16] border border-white/[0.08] rounded-xl shrink-0">
+                <div className="text-2xl font-bold text-[#8b95ff] font-mono tracking-tight">
                   {devScore}
                 </div>
-                <div className="text-[11px] text-slate-500 font-medium">Dev score</div>
+                <div className="text-[11px] text-zinc-500 font-medium">Dev score</div>
               </div>
             </div>
 
@@ -408,19 +407,19 @@ export const Modal: React.FC<ModalProps> = ({ onClose, user }) => {
               {analytics?.badges && analytics.badges.length > 0 ? (
                 analytics.badges.filter((b) => b.earned).map((b) => {
                   let icon = <Check className="w-3.5 h-3.5" />;
-                  let styleClass = "bg-emerald-50 border-emerald-200 text-emerald-700";
+                  let styleClass = "bg-emerald-500/10 border-emerald-500/20 text-emerald-300";
                   if (b.id === "polyglot") {
                     icon = <Code2 className="w-3.5 h-3.5" />;
-                    styleClass = "bg-blue-50 border-blue-200 text-blue-700";
+                    styleClass = "bg-[#8b95ff]/10 border-[#8b95ff]/25 text-[#a5adff]";
                   } else if (b.id === "collaborator") {
                     icon = <Users className="w-3.5 h-3.5" />;
-                    styleClass = "bg-purple-50 border-purple-200 text-purple-700";
+                    styleClass = "bg-purple-500/10 border-purple-500/20 text-purple-300";
                   } else if (b.id === "docs") {
                     icon = <FileText className="w-3.5 h-3.5" />;
-                    styleClass = "bg-amber-50 border-amber-200 text-amber-700";
+                    styleClass = "bg-amber-500/10 border-amber-500/20 text-amber-300";
                   } else if (b.id === "pr_merge") {
                     icon = <GitPullRequest className="w-3.5 h-3.5" />;
-                    styleClass = "bg-emerald-50 border-emerald-200 text-emerald-700";
+                    styleClass = "bg-emerald-500/10 border-emerald-500/20 text-emerald-300";
                   }
                   return (
                     <span
@@ -433,19 +432,19 @@ export const Modal: React.FC<ModalProps> = ({ onClose, user }) => {
                 })
               ) : (
                 <>
-                  <span className="text-xs px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center gap-1.5 font-medium">
+                  <span className="text-xs px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 flex items-center gap-1.5 font-medium">
                     <Check className="w-3.5 h-3.5" /> Consistent committer
                   </span>
-                  <span className="text-xs px-2.5 py-1 rounded-md bg-blue-50 border border-blue-200 text-blue-700 flex items-center gap-1.5 font-medium">
+                  <span className="text-xs px-2.5 py-1 rounded-md bg-[#8b95ff]/10 border border-[#8b95ff]/25 text-[#a5adff] flex items-center gap-1.5 font-medium">
                     <Code2 className="w-3.5 h-3.5" /> Polyglot ({skill.length || 5} langs)
                   </span>
-                  <span className="text-xs px-2.5 py-1 rounded-md bg-purple-50 border border-purple-200 text-purple-700 flex items-center gap-1.5 font-medium">
+                  <span className="text-xs px-2.5 py-1 rounded-md bg-purple-500/10 border border-purple-500/20 text-purple-300 flex items-center gap-1.5 font-medium">
                     <Users className="w-3.5 h-3.5" /> Active collaborator
                   </span>
-                  <span className="text-xs px-2.5 py-1 rounded-md bg-amber-50 border border-amber-200 text-amber-700 flex items-center gap-1.5 font-medium">
+                  <span className="text-xs px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-500/20 text-amber-300 flex items-center gap-1.5 font-medium">
                     <FileText className="w-3.5 h-3.5" /> Docs writer
                   </span>
-                  <span className="text-xs px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center gap-1.5 font-medium">
+                  <span className="text-xs px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 flex items-center gap-1.5 font-medium">
                     <GitPullRequest className="w-3.5 h-3.5" /> High PR merge rate
                   </span>
                 </>
@@ -455,74 +454,74 @@ export const Modal: React.FC<ModalProps> = ({ onClose, user }) => {
             {/* 3. Core Metrics Section */}
             <div>
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
-                <div className="bg-white border border-slate-200 rounded-lg p-3 shadow-xs">
-                  <div className="text-xs text-slate-600 mb-1 flex items-center gap-1.5">
-                    <GitCommit className="w-3.5 h-3.5 text-blue-600" /> Commits / mo
+                <div className="bg-[#11131b] border border-white/[0.08] rounded-lg p-3">
+                  <div className="text-xs text-zinc-400 mb-1 flex items-center gap-1.5">
+                    <GitCommit className="w-3.5 h-3.5 text-[#8b95ff]" /> Commits / mo
                   </div>
-                  <div className="text-xl font-bold text-slate-900 font-mono">
+                  <div className="text-xl font-bold text-white font-mono">
                     {analytics?.coreMetrics?.commitsPerMonth ?? 127}
                   </div>
-                  <div className="text-[10px] text-slate-500 mt-0.5">
+                  <div className="text-[10px] text-zinc-500 mt-0.5">
                     {analytics?.coreMetrics?.commitsSubtitle ?? "avg last 6 months"}
                   </div>
                 </div>
 
-                <div className="bg-white border border-slate-200 rounded-lg p-3 shadow-xs">
-                  <div className="text-xs text-slate-600 mb-1 flex items-center gap-1.5">
-                    <GitPullRequest className="w-3.5 h-3.5 text-purple-600" /> PR merge rate
+                <div className="bg-[#11131b] border border-white/[0.08] rounded-lg p-3">
+                  <div className="text-xs text-zinc-400 mb-1 flex items-center gap-1.5">
+                    <GitPullRequest className="w-3.5 h-3.5 text-purple-400" /> PR merge rate
                   </div>
-                  <div className="text-xl font-bold text-slate-900 font-mono">
+                  <div className="text-xl font-bold text-white font-mono">
                     {analytics?.coreMetrics?.prMergeRate != null ? `${analytics.coreMetrics.prMergeRate}%` : "0"}
                   </div>
-                  <div className="text-[10px] text-slate-500 mt-0.5">
+                  <div className="text-[10px] text-zinc-500 mt-0.5">
                     {analytics?.coreMetrics?.prMergeSubtitle ?? "0 of 0 merged"}
                   </div>
                 </div>
 
-                <div className="bg-white border border-slate-200 rounded-lg p-3 shadow-xs">
-                  <div className="text-xs text-slate-600 mb-1 flex items-center gap-1.5">
-                    <Star className="w-3.5 h-3.5 text-amber-500" /> Stars earned
+                <div className="bg-[#11131b] border border-white/[0.08] rounded-lg p-3">
+                  <div className="text-xs text-zinc-400 mb-1 flex items-center gap-1.5">
+                    <Star className="w-3.5 h-3.5 text-amber-400" /> Stars earned
                   </div>
-                  <div className="text-xl font-bold text-slate-900 font-mono">
+                  <div className="text-xl font-bold text-white font-mono">
                     {analytics?.coreMetrics?.starsEarned ?? "1.4k"}
                   </div>
-                  <div className="text-[10px] text-slate-500 mt-0.5">
+                  <div className="text-[10px] text-zinc-500 mt-0.5">
                     {analytics?.coreMetrics?.starsSubtitle ?? "across 18 repos"}
                   </div>
                 </div>
 
-                <div className="bg-white border border-slate-200 rounded-lg p-3 shadow-xs">
-                  <div className="text-xs text-slate-600 mb-1 flex items-center gap-1.5">
-                    <Flame className="w-3.5 h-3.5 text-orange-500" /> Streak
+                <div className="bg-[#11131b] border border-white/[0.08] rounded-lg p-3">
+                  <div className="text-xs text-zinc-400 mb-1 flex items-center gap-1.5">
+                    <Flame className="w-3.5 h-3.5 text-orange-400" /> Streak
                   </div>
-                  <div className="text-xl font-bold text-slate-900 font-mono">
+                  <div className="text-xl font-bold text-white font-mono">
                     {analytics?.coreMetrics?.streak ?? "34d"}
                   </div>
-                  <div className="text-[10px] text-slate-500 mt-0.5">
+                  <div className="text-[10px] text-zinc-500 mt-0.5">
                     {analytics?.coreMetrics?.streakSubtitle ?? "current run"}
                   </div>
                 </div>
 
-                <div className="bg-white border border-slate-200 rounded-lg p-3 shadow-xs">
-                  <div className="text-xs text-slate-600 mb-1 flex items-center gap-1.5">
-                    <MessageSquare className="w-3.5 h-3.5 text-cyan-600" /> Reviews given
+                <div className="bg-[#11131b] border border-white/[0.08] rounded-lg p-3">
+                  <div className="text-xs text-zinc-400 mb-1 flex items-center gap-1.5">
+                    <MessageSquare className="w-3.5 h-3.5 text-cyan-400" /> Reviews given
                   </div>
-                  <div className="text-xl font-bold text-slate-900 font-mono">
+                  <div className="text-xl font-bold text-white font-mono">
                     {analytics?.coreMetrics?.reviewsGiven ?? 68}
                   </div>
-                  <div className="text-[10px] text-slate-500 mt-0.5">
+                  <div className="text-[10px] text-zinc-500 mt-0.5">
                     {analytics?.coreMetrics?.reviewsSubtitle ?? "last 90 days"}
                   </div>
                 </div>
 
-                <div className="bg-white border border-slate-200 rounded-lg p-3 shadow-xs">
-                  <div className="text-xs text-slate-600 mb-1 flex items-center gap-1.5">
-                    <Plus className="w-3.5 h-3.5 text-emerald-600" /> Lines added
+                <div className="bg-[#11131b] border border-white/[0.08] rounded-lg p-3">
+                  <div className="text-xs text-zinc-400 mb-1 flex items-center gap-1.5">
+                    <Plus className="w-3.5 h-3.5 text-emerald-400" /> Lines added
                   </div>
-                  <div className="text-xl font-bold text-slate-900 font-mono">
+                  <div className="text-xl font-bold text-white font-mono">
                     {analytics?.coreMetrics?.linesAdded ?? "48k"}
                   </div>
-                  <div className="text-[10px] text-slate-500 mt-0.5">
+                  <div className="text-[10px] text-zinc-500 mt-0.5">
                     {analytics?.coreMetrics?.linesAddedSubtitle ?? "net positive delta"}
                   </div>
                 </div>
@@ -532,25 +531,25 @@ export const Modal: React.FC<ModalProps> = ({ onClose, user }) => {
             {/* 4. Row 2: Heatmap + Language Depth */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* Heatmap Card */}
-              <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs flex flex-col justify-between">
+              <div className="bg-[#11131b] border border-white/[0.08] rounded-xl p-4 flex flex-col justify-between">
                 <div>
-                  <div className="text-xs font-semibold text-slate-600 mb-3 flex items-center gap-2">
-                    <Calendar className="w-4 h-4 text-slate-500" />
+                  <div className="text-xs font-semibold text-zinc-300 mb-3 flex items-center gap-2">
+                    <Calendar className="w-4 h-4 text-zinc-400" />
                     Contribution heatmap — last 6 months
                   </div>
 
                   <div className="grid grid-cols-[repeat(26,minmax(0,1fr))] gap-1">
                     {(realHeatmap || fallbackHeatmapData).map((cell, idx) => {
-                      let bgStyle = { backgroundColor: "#f1f5f9" }; // surface-0 default
-                      if (cell.level === "l1") bgStyle = { backgroundColor: "#c6efce" };
-                      if (cell.level === "l2") bgStyle = { backgroundColor: "#76d193" };
-                      if (cell.level === "l3") bgStyle = { backgroundColor: "#2ea84f" };
-                      if (cell.level === "l4") bgStyle = { backgroundColor: "#1a6e32" };
+                      let bgStyle = { backgroundColor: "#181b26" }; // dark surface-0 default
+                      if (cell.level === "l1") bgStyle = { backgroundColor: "#1e3a2f" };
+                      if (cell.level === "l2") bgStyle = { backgroundColor: "#266041" };
+                      if (cell.level === "l3") bgStyle = { backgroundColor: "#2ea053" };
+                      if (cell.level === "l4") bgStyle = { backgroundColor: "#39d353" };
 
                       return (
                         <div
                           key={idx}
-                          className="h-2.5 rounded-[2px] border border-slate-200/50 transition-all hover:scale-125 hover:z-10 cursor-pointer"
+                          className="h-2.5 rounded-[2px] border border-white/[0.04] transition-all hover:scale-125 hover:z-10 cursor-pointer"
                           style={bgStyle}
                           title={cell.date ? `${cell.count || 0} contributions on ${cell.date}` : `Day ${idx + 1}`}
                         />
@@ -559,22 +558,22 @@ export const Modal: React.FC<ModalProps> = ({ onClose, user }) => {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-1.5 text-[11px] text-slate-500 mt-3 pt-2 border-t border-slate-100">
+                <div className="flex items-center gap-1.5 text-[11px] text-zinc-500 mt-3 pt-2 border-t border-white/[0.06]">
                   <span>Less</span>
-                  <div className="w-2.5 h-2.5 rounded-[2px] bg-slate-100 border border-slate-200" />
-                  <div className="w-2.5 h-2.5 rounded-[2px]" style={{ backgroundColor: "#c6efce" }} />
-                  <div className="w-2.5 h-2.5 rounded-[2px]" style={{ backgroundColor: "#76d193" }} />
-                  <div className="w-2.5 h-2.5 rounded-[2px]" style={{ backgroundColor: "#2ea84f" }} />
-                  <div className="w-2.5 h-2.5 rounded-[2px]" style={{ backgroundColor: "#1a6e32" }} />
+                  <div className="w-2.5 h-2.5 rounded-[2px] bg-[#181b26] border border-white/[0.05]" />
+                  <div className="w-2.5 h-2.5 rounded-[2px]" style={{ backgroundColor: "#1e3a2f" }} />
+                  <div className="w-2.5 h-2.5 rounded-[2px]" style={{ backgroundColor: "#266041" }} />
+                  <div className="w-2.5 h-2.5 rounded-[2px]" style={{ backgroundColor: "#2ea053" }} />
+                  <div className="w-2.5 h-2.5 rounded-[2px]" style={{ backgroundColor: "#39d353" }} />
                   <span>More</span>
                 </div>
 
               </div>
               {/* Language Depth Card */}
 
-              <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs">
-                <div className="text-xs font-semibold text-slate-600 mb-3 flex items-center gap-2">
-                  <Code2 className="w-4 h-4 text-slate-500" />
+              <div className="bg-[#11131b] border border-white/[0.08] rounded-xl p-4">
+                <div className="text-xs font-semibold text-zinc-300 mb-3 flex items-center gap-2">
+                  <Code2 className="w-4 h-4 text-zinc-400" />
                   Language Used
                 </div>
 
@@ -585,16 +584,16 @@ export const Modal: React.FC<ModalProps> = ({ onClose, user }) => {
                     .map((item) => (
                       <div key={item.skill} className="space-y-2.5 my-2">
                         <div className="flex items-center gap-2 text-xs">
-                          <span className="w-16 font-medium text-slate-600 truncate" title={item.skill}>{item.skill}</span>
-                          <div className="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                            <div className="h-full rounded-full bg-[#3572A5]" style={{ width: `${item.percentage}%` }} />
+                          <span className="w-16 font-medium text-zinc-300 truncate" title={item.skill}>{item.skill}</span>
+                          <div className="flex-1 h-1.5 bg-white/[0.06] rounded-full overflow-hidden">
+                            <div className="h-full rounded-full bg-[#8b95ff]" style={{ width: `${item.percentage}%` }} />
                           </div>
-                          <span className="w-8 text-right font-mono text-[14px] text-slate-500">{parseInt(String(item.percentage))}%</span>
+                          <span className="w-8 text-right font-mono text-[13px] text-zinc-400">{parseInt(String(item.percentage))}%</span>
                         </div>
                       </div>
                     ))
                 ) : (
-                  <div className="text-xs text-slate-400 py-2 font-medium">No language breakdown available yet.</div>
+                  <div className="text-xs text-zinc-500 py-2 font-medium">No language breakdown available yet.</div>
                 )}
 
 
@@ -604,49 +603,49 @@ export const Modal: React.FC<ModalProps> = ({ onClose, user }) => {
             {/* 5. Row 3: PR Breakdown + Commit Quality */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* PR Breakdown Card */}
-              <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs">
-                <div className="text-xs font-semibold text-slate-600 mb-3 flex items-center gap-2">
-                  <GitPullRequest className="w-4 h-4 text-slate-500" />
+              <div className="bg-[#11131b] border border-white/[0.08] rounded-xl p-4">
+                <div className="text-xs font-semibold text-zinc-300 mb-3 flex items-center gap-2">
+                  <GitPullRequest className="w-4 h-4 text-zinc-400" />
                   PR breakdown
                 </div>
 
-                <div className="grid grid-cols-3 gap-2 text-center py-2 bg-slate-50 border border-slate-200/80 rounded-lg mb-3">
+                <div className="grid grid-cols-3 gap-2 text-center py-2 bg-[#0d0f16] border border-white/[0.06] rounded-lg mb-3">
                   <div>
-                    <div className="text-xl font-bold text-emerald-600 font-mono">
+                    <div className="text-xl font-bold text-emerald-400 font-mono">
                       {analytics?.prBreakdown?.merged ?? 42}
                     </div>
-                    <div className="text-[10px] text-slate-500">merged</div>
+                    <div className="text-[10px] text-zinc-500">merged</div>
                   </div>
                   <div>
-                    <div className="text-xl font-bold text-blue-600 font-mono">
+                    <div className="text-xl font-bold text-[#8b95ff] font-mono">
                       {analytics?.prBreakdown?.open ?? 4}
                     </div>
-                    <div className="text-[10px] text-slate-500">open</div>
+                    <div className="text-[10px] text-zinc-500">open</div>
                   </div>
                   <div>
-                    <div className="text-xl font-bold text-slate-600 font-mono">
+                    <div className="text-xl font-bold text-zinc-400 font-mono">
                       {analytics?.prBreakdown?.closed ?? 2}
                     </div>
-                    <div className="text-[10px] text-slate-500">closed</div>
+                    <div className="text-[10px] text-zinc-500">closed</div>
                   </div>
                 </div>
 
-                <div className="space-y-1.5 text-xs text-slate-700">
+                <div className="space-y-1.5 text-xs text-zinc-400">
                   <div className="flex justify-between">
-                    <span className="text-slate-600">Avg review cycles</span>
-                    <strong className="font-mono text-slate-900">
+                    <span>Avg review cycles</span>
+                    <strong className="font-mono text-zinc-100">
                       {analytics?.prBreakdown?.avgReviewCycles ?? "1.4"}
                     </strong>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-600">Avg time to merge</span>
-                    <strong className="font-mono text-slate-900">
+                    <span>Avg time to merge</span>
+                    <strong className="font-mono text-zinc-100">
                       {analytics?.prBreakdown?.avgTimeToMerge ?? "18h"}
                     </strong>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-600">Reviews on others' PRs</span>
-                    <strong className="font-mono text-slate-900">
+                    <span>Reviews on others' PRs</span>
+                    <strong className="font-mono text-zinc-100">
                       {analytics?.prBreakdown?.reviewsOnOthers ?? "68"}
                     </strong>
                   </div>
@@ -654,64 +653,64 @@ export const Modal: React.FC<ModalProps> = ({ onClose, user }) => {
               </div>
 
               {/* Commit Quality Card */}
-              <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs">
-                <div className="text-xs font-semibold text-slate-600 mb-3 flex items-center gap-2">
-                  <Pencil className="w-4 h-4 text-slate-500" />
+              <div className="bg-[#11131b] border border-white/[0.08] rounded-xl p-4">
+                <div className="text-xs font-semibold text-zinc-300 mb-3 flex items-center gap-2">
+                  <Pencil className="w-4 h-4 text-zinc-400" />
                   Commit message quality
                 </div>
 
                 <div className="space-y-2.5">
                   <div>
                     <div className="flex justify-between text-xs mb-1">
-                      <span className="text-slate-600">Descriptive messages</span>
-                      <span className="font-mono text-[11px] text-slate-500">
+                      <span className="text-zinc-400">Descriptive messages</span>
+                      <span className="font-mono text-[11px] text-zinc-400">
                         {analytics?.commitQuality?.descriptiveMessages ?? 82}%
                       </span>
                     </div>
-                    <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                      <div className="h-full bg-blue-500 rounded-full transition-all duration-500" style={{ width: `${analytics?.commitQuality?.descriptiveMessages ?? 82}%` }} />
+                    <div className="h-1.5 bg-white/[0.06] rounded-full overflow-hidden">
+                      <div className="h-full bg-[#8b95ff] rounded-full transition-all duration-500" style={{ width: `${analytics?.commitQuality?.descriptiveMessages ?? 82}%` }} />
                     </div>
                   </div>
 
                   <div>
                     <div className="flex justify-between text-xs mb-1">
-                      <span className="text-slate-600">Uses conventional commits</span>
-                      <span className="font-mono text-[11px] text-slate-500">
+                      <span className="text-zinc-400">Uses conventional commits</span>
+                      <span className="font-mono text-[11px] text-zinc-400">
                         {analytics?.commitQuality?.conventionalCommits ?? 71}%
                       </span>
                     </div>
-                    <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                      <div className="h-full bg-blue-500 rounded-full transition-all duration-500" style={{ width: `${analytics?.commitQuality?.conventionalCommits ?? 71}%` }} />
+                    <div className="h-1.5 bg-white/[0.06] rounded-full overflow-hidden">
+                      <div className="h-full bg-[#8b95ff] rounded-full transition-all duration-500" style={{ width: `${analytics?.commitQuality?.conventionalCommits ?? 71}%` }} />
                     </div>
                   </div>
 
                   <div>
                     <div className="flex justify-between text-xs mb-1">
-                      <span className="text-slate-600">Avg message length</span>
-                      <span className="font-mono text-[11px] text-slate-500">
+                      <span className="text-zinc-400">Avg message length</span>
+                      <span className="font-mono text-[11px] text-zinc-400">
                         {analytics?.commitQuality?.avgMessageLength ?? "52 chars"}
                       </span>
                     </div>
-                    <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                      <div className="h-full bg-blue-500 rounded-full transition-all duration-500" style={{ width: "65%" }} />
+                    <div className="h-1.5 bg-white/[0.06] rounded-full overflow-hidden">
+                      <div className="h-full bg-[#8b95ff] rounded-full transition-all duration-500" style={{ width: "65%" }} />
                     </div>
                   </div>
 
                   <div>
                     <div className="flex justify-between text-xs mb-1">
-                      <span className="text-slate-600">References issues/PRs</span>
-                      <span className="font-mono text-[11px] text-slate-500">
+                      <span className="text-zinc-400">References issues/PRs</span>
+                      <span className="font-mono text-[11px] text-zinc-400">
                         {analytics?.commitQuality?.referencesIssues ?? 48}%
                       </span>
                     </div>
-                    <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                      <div className="h-full bg-blue-500 rounded-full transition-all duration-500" style={{ width: `${analytics?.commitQuality?.referencesIssues ?? 48}%` }} />
+                    <div className="h-1.5 bg-white/[0.06] rounded-full overflow-hidden">
+                      <div className="h-full bg-[#8b95ff] rounded-full transition-all duration-500" style={{ width: `${analytics?.commitQuality?.referencesIssues ?? 48}%` }} />
                     </div>
                   </div>
                 </div>
 
-                <div className="mt-3 p-2 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-lg text-xs flex items-center gap-1.5 font-medium">
-                  <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                <div className="mt-3 p-2 bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 rounded-lg text-xs flex items-center gap-1.5 font-medium">
+                  <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                   {analytics?.commitQuality?.hygieneRating ?? "Above average commit hygiene"}
                 </div>
               </div>
@@ -719,39 +718,39 @@ export const Modal: React.FC<ModalProps> = ({ onClose, user }) => {
 
             {/* 6. Top Repositories */}
             <div>
-              <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs">
-                <div className="text-xs font-semibold text-slate-600 mb-3 flex items-center gap-2">
-                  <Folder className="w-4 h-4 text-slate-500" />
+              <div className="bg-[#11131b] border border-white/[0.08] rounded-xl p-4">
+                <div className="text-xs font-semibold text-zinc-300 mb-3 flex items-center gap-2">
+                  <Folder className="w-4 h-4 text-zinc-400" />
                   Owned repos by impact
                 </div>
                 {irepo && irepo.length > 0 ? (
-                  <div className="divide-y divide-slate-100 text-xs">
+                  <div className="divide-y divide-white/[0.06] text-xs">
                     {irepo.map((item, idx) => (
                       <div key={item.name || idx} className="py-2.5 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                         <div>
-                          <div className="font-semibold text-slate-900">{item.name}</div>
-                          <div className="text-[11px] text-slate-500">
+                          <div className="font-semibold text-zinc-100">{item.name}</div>
+                          <div className="text-[11px] text-zinc-500">
                             {item.language || "Code"} · {item.updated_at ? `Updated ${new Date(item.updated_at).toLocaleDateString()}` : "Active"}
                           </div>
                         </div>
-                        <div className="flex items-center gap-3 text-slate-600 text-[11px] font-mono">
+                        <div className="flex items-center gap-3 text-zinc-400 text-[11px] font-mono">
                           {item.impact_score !== undefined && (
-                            <span className="flex items-center gap-1 text-indigo-600 font-semibold bg-indigo-50 border border-indigo-100 px-1.5 py-0.5 rounded text-[10px]" title="Impact Score">
+                            <span className="flex items-center gap-1 text-[#a5adff] font-semibold bg-[#8b95ff]/10 border border-[#8b95ff]/25 px-1.5 py-0.5 rounded text-[10px]" title="Impact Score">
                               Score {item.impact_score}
                             </span>
                           )}
                           <span className="flex items-center gap-1" title="Stars">
-                            <Star className="w-3 h-3 text-amber-500" /> {item.stargazers_count ?? 0}
+                            <Star className="w-3 h-3 text-amber-400" /> {item.stargazers_count ?? 0}
                           </span>
                           <span className="flex items-center gap-1" title="Forks">
-                            <GitFork className="w-3 h-3 text-slate-400" /> {item.forks_count ?? 0}
+                            <GitFork className="w-3 h-3 text-zinc-500" /> {item.forks_count ?? 0}
                           </span>
                         </div>
                       </div>
                     ))}
                   </div>
                 ) : (
-                  <div className="text-xs text-slate-400 py-2">No repositories yet</div>
+                  <div className="text-xs text-zinc-500 py-2">No repositories yet</div>
                 )}
               </div>
             </div>
@@ -759,72 +758,72 @@ export const Modal: React.FC<ModalProps> = ({ onClose, user }) => {
             {/* 7. Row 4: Recent Activity + Collaboration Signals */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* Recent Activity Card */}
-              <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs">
-                <div className="text-xs font-semibold text-slate-600 mb-3 flex items-center gap-2">
-                  <Activity className="w-4 h-4 text-slate-500" />
+              <div className="bg-[#11131b] border border-white/[0.08] rounded-xl p-4">
+                <div className="text-xs font-semibold text-zinc-300 mb-3 flex items-center gap-2">
+                  <Activity className="w-4 h-4 text-zinc-400" />
                   Recent activity
                 </div>
 
                 <div className="space-y-3 text-xs">
                   {Activities.map((act, idx) => (
                     <div key={idx} className="flex items-start gap-2.5">
-                      <span className={`w-2 h-2 rounded-full mt-1 shrink-0 ${act.color === 'emerald' ? 'bg-emerald-500' :
-                        act.color === 'purple' ? 'bg-purple-500' : 'bg-blue-500'
+                      <span className={`w-2 h-2 rounded-full mt-1 shrink-0 ${act.color === 'emerald' ? 'bg-emerald-400' :
+                        act.color === 'purple' ? 'bg-purple-400' : 'bg-[#8b95ff]'
                         }`} />
-                      <div className="flex-1 text-slate-600">{act.text}</div>
-                      <span className="text-[10px] text-slate-500 font-mono whitespace-nowrap">{act.time}</span>
+                      <div className="flex-1 text-zinc-300">{act.text}</div>
+                      <span className="text-[10px] text-zinc-500 font-mono whitespace-nowrap">{act.time}</span>
                     </div>
                   ))}
                   {Activities.length === 0 && (
-                    <div className="text-xs text-slate-400 py-1">No recent activity</div>
+                    <div className="text-xs text-zinc-500 py-1">No recent activity</div>
                   )}
                 </div>
               </div>
 
               {/* Collaboration Signals Card */}
-              <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs flex flex-col justify-between">
+              <div className="bg-[#11131b] border border-white/[0.08] rounded-xl p-4 flex flex-col justify-between">
                 <div>
-                  <div className="text-xs font-semibold text-slate-600 mb-3 flex items-center gap-2">
-                    <Users className="w-4 h-4 text-slate-500" />
+                  <div className="text-xs font-semibold text-zinc-300 mb-3 flex items-center gap-2">
+                    <Users className="w-4 h-4 text-zinc-400" />
                     Collaboration signals
                   </div>
 
-                  <div className="space-y-2 text-xs divide-y divide-slate-100">
+                  <div className="space-y-2 text-xs divide-y divide-white/[0.06]">
                     <div className="flex justify-between pt-1">
-                      <span className="text-slate-600">Team repos (multi-contributor)</span>
-                      <strong className="font-mono text-slate-900">
+                      <span className="text-zinc-400">Team repos (multi-contributor)</span>
+                      <strong className="font-mono text-zinc-100">
                         {analytics?.collaborationSignals?.teamRepos ?? "7 of 18"}
                       </strong>
                     </div>
                     <div className="flex justify-between pt-2">
-                      <span className="text-slate-600">PRs opened in others' repos</span>
-                      <strong className="font-mono text-slate-900">
+                      <span className="text-zinc-400">PRs opened in others' repos</span>
+                      <strong className="font-mono text-zinc-100">
                         {analytics?.collaborationSignals?.prsInOthersRepos ?? 14}
                       </strong>
                     </div>
                     <div className="flex justify-between pt-2">
-                      <span className="text-slate-600">Issue comments (non-author)</span>
-                      <strong className="font-mono text-slate-900">
+                      <span className="text-zinc-400">Issue comments (non-author)</span>
+                      <strong className="font-mono text-zinc-100">
                         {analytics?.collaborationSignals?.issueComments ?? 38}
                       </strong>
                     </div>
                     <div className="flex justify-between pt-2">
-                      <span className="text-slate-600">Forks of others' work</span>
-                      <strong className="font-mono text-slate-900">
+                      <span className="text-zinc-400">Forks of others' work</span>
+                      <strong className="font-mono text-zinc-100">
                         {analytics?.collaborationSignals?.forksOfOthers ?? 22}
                       </strong>
                     </div>
                     <div className="flex justify-between pt-2">
-                      <span className="text-slate-600">Repos with wiki / discussions</span>
-                      <strong className="font-mono text-slate-900">
+                      <span className="text-zinc-400">Repos with wiki / discussions</span>
+                      <strong className="font-mono text-zinc-100">
                         {analytics?.collaborationSignals?.wikiOrDiscussions ?? 5}
                       </strong>
                     </div>
                   </div>
                 </div>
 
-                <div className="mt-3 p-2 bg-purple-50 border border-purple-200 text-purple-700 rounded-lg text-xs flex items-center gap-1.5 font-medium">
-                  <Award className="w-4 h-4 text-purple-600 shrink-0" />
+                <div className="mt-3 p-2 bg-purple-500/10 border border-purple-500/20 text-purple-300 rounded-lg text-xs flex items-center gap-1.5 font-medium">
+                  <Award className="w-4 h-4 text-purple-400 shrink-0" />
                   {analytics?.collaborationSignals?.badgeTitle ?? "Strong open-source citizen profile"}
                 </div>
               </div>
@@ -835,9 +834,7 @@ export const Modal: React.FC<ModalProps> = ({ onClose, user }) => {
             </div>
           </div>
         </motion.div>
-      </motion.div>
-    </AnimatePresence>,
-    document.body
+    </div>
   );
 };
 

@@ -180,7 +180,7 @@ export const Modal: React.FC<ModalProps> = ({ onClose, user }) => {
   const username = user?.login || user?.username || "github_username";
   const displayName = analytics?.profile?.name || user?.name || username;
   const avatarUrl = analytics?.profile?.avatarUrl || user?.avatar_url || user?.logo || user?.avatar || null;
-  const location = analytics?.profile?.location || user?.location || "Pune, Maharashtra";
+  const location = analytics?.profile?.location || user?.location || "Earth, Milky Way";
   const hireableStatus = analytics?.profile?.hireableStatus || (user?.hireable ? "Open to work" : user?.company || "Open to work");
   const devScore = analytics?.devScore ?? (user?.public_repos
     ? Math.min(99, Math.max(65, Math.floor(user.public_repos * 1.4 + 68)))

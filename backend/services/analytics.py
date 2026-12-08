@@ -265,7 +265,7 @@ async def fetch_developer_analytics(username: str, token: Optional[str] = None) 
     else:
         hireable_status = "Open to work"
 
-    location_val = user_data.get("location") or "Pune, Maharashtra"
+    location_val = user_data.get("location") or "Earth, Milky Way"
 
     # Badges calculation
     badges = [
